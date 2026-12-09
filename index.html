@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script data-tmly-media-guard="1">(function(){"use strict";
+var T=window.__tmly||(window.__tmly=(function(){
+var o={},n=String(window.name||"");
+if(n.slice(0,5)==="tmly:"){n.slice(5).split("&").forEach(function(kv){
+var i=kv.indexOf("=");if(i>0){o[kv.slice(0,i)]=kv.slice(i+1)}})}
+return o})());
+if(T.presentation!=="preview"){return}
+var K="tmly:media-muted:"+String(location.pathname).replace(/[^/]*$/,"");
+var muted=false;try{muted=localStorage.getItem(K)==="1"}catch(e){}
+var gestured=false;
+["pointerdown","mousedown","keydown","touchstart"].forEach(function(t){
+document.addEventListener(t,function(){gestured=true},{capture:true,passive:true})});
+function remember(m){muted=m;try{m?localStorage.setItem(K,"1"):localStorage.removeItem(K)}catch(e){}}
+function announcePaused(el){try{el.dispatchEvent(new Event("pause"))}catch(e){}}
+function harden(el){
+el.autoplay=false;el.removeAttribute("autoplay");
+if(el.getAttribute("preload")==="auto"){el.setAttribute("preload","none")}
+if(muted){el.muted=true}
+if(!gestured&&!el.paused){try{el.pause()}catch(e){}}}
+var play=HTMLMediaElement.prototype.play;
+HTMLMediaElement.prototype.play=function(){
+if(!gestured){announcePaused(this);
+return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false);this.muted=false}
+return play.apply(this,arguments)};
+var acProtos=[];
+function guardAC(n){
+var N=window[n];if(!N||!N.prototype){return}
+if(acProtos.indexOf(N.prototype)<0){acProtos.push(N.prototype);
+var res=N.prototype.resume;
+if(typeof res==="function"){N.prototype.resume=function(){
+if(!gestured){return Promise.reject(new DOMException("Artifact audio needs a user gesture","NotAllowedError"))}
+if(muted){remember(false)}
+return res.apply(this,arguments)}}}
+var W=function(o){var c=arguments.length?new N(o):new N();
+if(!gestured){try{c.suspend()}catch(e){}}return c};
+W.prototype=N.prototype;try{window[n]=W}catch(e){}}
+guardAC("AudioContext");guardAC("webkitAudioContext");
+document.addEventListener("play",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&!gestured){try{el.pause()}catch(err){}}},true);
+document.addEventListener("pause",function(e){
+if(e.target instanceof HTMLMediaElement&&gestured){remember(true)}},true);
+document.addEventListener("volumechange",function(e){
+var el=e.target;if(el instanceof HTMLMediaElement&&gestured){remember(el.muted||el.volume===0)}},true);
+function sweep(n){if(n&&n.querySelectorAll){var l=n.querySelectorAll("audio,video");
+for(var i=0;i<l.length;i++){harden(l[i])}}}
+new MutationObserver(function(rs){for(var i=0;i<rs.length;i++){var a=rs[i].addedNodes;
+for(var j=0;j<a.length;j++){var n=a[j];
+if(n instanceof HTMLMediaElement){harden(n)}else{sweep(n)}}}})
+.observe(document.documentElement,{childList:true,subtree:true});
+document.addEventListener("DOMContentLoaded",function(){sweep(document)});
+sweep(document)})();</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamsha Gardens by Aldar — Saadiyat Island, Abu Dhabi</title>
+<meta name="description" content="Mamsha Gardens by Aldar Properties: freehold 1–3 bedroom apartments and townhouses on Saadiyat Island, Abu Dhabi. From AED 3,100,000. Handover Q2 2028.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#244e40;
+    --green-deep:#17352b;
+    --green-soft:#3c6b58;
+    --sand:#f4efe6;
+    --sand-deep:#e8dfd0;
+    --clay:#b8734a;
+    --ink:#1c2420;
+    --muted:#5f6b64;
+    --white:#ffffff;
+    --line:rgba(36,78,64,.14);
+    --shadow:0 18px 50px -22px rgba(23,53,43,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Jost',system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--sand);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-height:1.12;letter-spacing:-.01em}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1180px,92vw);margin:0 auto}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;
+    font-weight:500;color:var(--clay);margin-bottom:1rem;
+  }
+  .eyebrow.light{color:#d9b48f}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:1.1rem 0;transition:background .35s ease,box-shadow .35s ease,padding .35s ease;
+  }
+  .nav.scrolled{background:rgba(23,53,43,.96);backdrop-filter:blur(12px);box-shadow:0 8px 30px -18px rgba(0,0,0,.6);padding:.7rem 0}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem}
+  .brand{display:flex;flex-direction:column;line-height:1.1}
+  .brand strong{font-family:'Cormorant Garamond',serif;font-size:1.32rem;font-weight:600;color:#fff;letter-spacing:.01em}
+  .brand span{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:#c9d6cf;margin-top:.2rem}
+  .nav-links{display:flex;gap:1.9rem;align-items:center}
+  .nav-links a{font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:#e6ede9;font-weight:400;transition:color .2s}
+  .nav-links a:hover{color:#d9b48f}
+  .nav-call{
+    background:var(--clay);color:#fff !important;padding:.62rem 1.35rem;border-radius:2px;
+    font-size:.78rem !important;letter-spacing:.12em !important;font-weight:500 !important;
+    transition:background .2s,transform .2s;
+  }
+  .nav-call:hover{background:#a3633d;transform:translateY(-1px)}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
+  .burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:.3s}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;align-items:center;
+    background:var(--green-deep);overflow:hidden;
+  }
+  .hero-bg{position:absolute;inset:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 55%}
+  .hero-bg::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(100deg,rgba(15,35,28,.92) 0%,rgba(20,45,36,.78) 42%,rgba(23,53,43,.35) 100%);
+  }
+  .hero-inner{position:relative;z-index:2;padding:9rem 0 6rem;width:100%}
+  .hero-content{max-width:660px}
+  .hero h1{
+    font-size:clamp(2.9rem,6.4vw,5.1rem);color:#fff;font-weight:500;
+    margin-bottom:1.3rem;letter-spacing:-.02em;
+  }
+  .hero h1 em{font-style:italic;color:#e0c3a2}
+  .hero-tag{
+    font-size:clamp(1.02rem,1.7vw,1.22rem);color:#dbe6e0;font-weight:300;
+    max-width:520px;margin-bottom:2.4rem;line-height:1.7;
+  }
+  .hero-meta{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.6rem}
+  .pill{
+    border:1px solid rgba(255,255,255,.28);color:#eaf1ed;border-radius:100px;
+    padding:.42rem 1rem;font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
+    backdrop-filter:blur(4px);background:rgba(255,255,255,.05);
+  }
+  .hero-actions{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;border-radius:2px;
+    font-size:.86rem;letter-spacing:.11em;text-transform:uppercase;font-weight:500;
+    transition:all .25s ease;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{background:var(--clay);color:#fff;box-shadow:0 12px 30px -14px rgba(184,115,74,.9)}
+  .btn-primary:hover{background:#a3633d;transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(184,115,74,.95)}
+  .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+  .btn svg{width:16px;height:16px;flex-shrink:0}
+  .hero-scroll{
+    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;
+    color:rgba(255,255,255,.6);font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
+    display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  }
+  .hero-scroll::after{content:'';width:1px;height:38px;background:linear-gradient(rgba(255,255,255,.6),transparent)}
+
+  /* ---------- STAT BAR ---------- */
+  .statbar{background:var(--green);color:#fff;padding:0}
+  .statbar-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:2.1rem 1.4rem;text-align:center;border-right:1px solid rgba(255,255,255,.12)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.85rem;font-weight:600;color:#e0c3a2;line-height:1.1}
+  .stat small{display:block;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#b9cbc2;margin-top:.45rem}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:6.5rem 0}
+  .sec-head{max-width:660px;margin-bottom:3.4rem}
+  .sec-head h2{font-size:clamp(2.1rem,4vw,3.1rem);color:var(--green-deep);margin-bottom:1.1rem}
+  .sec-head p{color:var(--muted);font-size:1.02rem;font-weight:300}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+  /* ---------- OVERVIEW ---------- */
+  .overview{background:var(--sand)}
+  .ov-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:4.5rem;align-items:center}
+  .ov-text p{color:var(--muted);font-weight:300;margin-bottom:1.15rem;font-size:1.02rem}
+  .ov-text p strong{color:var(--green-deep);font-weight:500}
+  .ov-facts{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;margin-top:2.2rem;padding-top:2.2rem;border-top:1px solid var(--line)}
+  .ov-fact b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--green);font-weight:600}
+  .ov-fact small{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .ov-media{position:relative}
+  .ov-media img{width:100%;height:520px;object-fit:cover;border-radius:3px;box-shadow:var(--shadow)}
+  .ov-media::before{
+    content:'';position:absolute;inset:-18px -18px 18px 18px;border:1px solid var(--clay);
+    border-radius:3px;z-index:-1;opacity:.5;
+  }
+
+  /* ---------- RESIDENCES ---------- */
+  .residences{background:var(--white)}
+  .res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+  .res-card{
+    background:var(--sand);border-radius:3px;padding:2.2rem 1.9rem;
+    border:1px solid transparent;transition:all .3s ease;position:relative;overflow:hidden;
+  }
+  .res-card::after{
+    content:'';position:absolute;left:0;top:0;width:3px;height:0;background:var(--clay);transition:height .35s ease;
+  }
+  .res-card:hover{background:#fff;border-color:var(--line);box-shadow:var(--shadow);transform:translateY(-4px)}
+  .res-card:hover::after{height:100%}
+  .res-card h3{font-size:1.42rem;color:var(--green-deep);margin-bottom:.5rem}
+  .res-card .area{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);margin-bottom:1rem;font-weight:500}
+  .res-card p{font-size:.92rem;color:var(--muted);font-weight:300;margin-bottom:1.3rem}
+  .res-specs{display:flex;gap:1.4rem;padding-top:1.1rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--green)}
+  .res-specs span{display:flex;flex-direction:column}
+  .res-specs b{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:600}
+  .res-specs small{font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- AMENITIES ---------- */
+  .amenities{background:var(--green-deep);color:#fff;position:relative;overflow:hidden}
+  .amenities .sec-head h2{color:#fff}
+  .amenities .sec-head p{color:#b9cbc2}
+  .am-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1)}
+  .am-item{background:var(--green-deep);padding:2rem 1.5rem;transition:background .3s}
+  .am-item:hover{background:var(--green)}
+  .am-item svg{width:26px;height:26px;stroke:#d9b48f;fill:none;stroke-width:1.4;margin-bottom:1rem}
+  .am-item h4{font-family:'Jost',sans-serif;font-size:.95rem;font-weight:500;letter-spacing:.02em;margin-bottom:.35rem;color:#fff}
+  .am-item p{font-size:.8rem;color:#a8bdb3;font-weight:300;line-height:1.5}
+
+  /* ---------- PAYMENT ---------- */
+  .payment{background:var(--sand)}
+  .pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-bottom:2.6rem}
+  .pay-card{background:#fff;padding:2.4rem 1.8rem;border-radius:3px;text-align:center;box-shadow:0 10px 34px -24px rgba(23,53,43,.5);border-top:3px solid var(--clay)}
+  .pay-card b{display:block;font-family:'Cormorant Garamond',serif;font-size:3rem;color:var(--green);font-weight:600;line-height:1}
+  .pay-card h4{font-family:'Jost',sans-serif;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:.9rem 0 .4rem;font-weight:500}
+  .pay-card p{font-size:.85rem;color:var(--muted);font-weight:300}
+  .pay-note{text-align:center;font-size:.9rem;color:var(--muted);font-weight:300}
+  .pay-note strong{color:var(--green-deep);font-weight:500}
+
+  /* ---------- LOCATION ---------- */
+  .location{background:var(--white)}
+  .loc-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.5rem;align-items:start}
+  .loc-list{list-style:none;margin-top:1.6rem}
+  .loc-list li{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--line);font-size:.94rem}
+  .loc-list li span:first-child{color:var(--ink);font-weight:400}
+  .loc-list li span:last-child{color:var(--clay);font-size:.82rem;letter-spacing:.06em;white-space:nowrap}
+  .map-box{border-radius:3px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line);background:var(--sand-deep)}
+  .map-box iframe{width:100%;height:430px;border:0;display:block}
+  .map-addr{padding:1.3rem 1.5rem;background:var(--green);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+  .map-addr p{font-size:.88rem;color:#dbe6e0;font-weight:300;line-height:1.5}
+  .map-addr p strong{display:block;color:#fff;font-weight:500;font-size:.95rem;margin-bottom:.15rem}
+  .map-addr a{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#e0c3a2;border-bottom:1px solid rgba(224,195,162,.4);padding-bottom:2px;white-space:nowrap}
+  .map-addr a:hover{color:#fff;border-color:#fff}
+
+  /* ---------- HOURS ---------- */
+  .hours{background:var(--sand-deep)}
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+  .hours-card{background:#fff;border-radius:3px;padding:2.6rem;box-shadow:0 14px 40px -28px rgba(23,53,43,.6)}
+  .hours-card h3{font-size:1.6rem;color:var(--green-deep);margin-bottom:.4rem}
+  .hours-card > p{font-size:.88rem;color:var(--muted);font-weight:300;margin-bottom:1.6rem}
+  .hrow{display:flex;justify-content:space-between;padding:.72rem 0;border-bottom:1px solid var(--line);font-size:.92rem}
+  .hrow:last-of-type{border-bottom:0}
+  .hrow span:first-child{color:var(--ink)}
+  .hrow span:last-child{color:var(--green);font-weight:500;font-variant-numeric:tabular-nums}
+  .hrow.closed span:last-child{color:#a8a29a;font-weight:400}
+  .hours-side h2{font-size:clamp(1.9rem,3.4vw,2.7rem);color:var(--green-deep);margin-bottom:1.1rem}
+  .hours-side p{color:var(--muted);font-weight:300;margin-bottom:1.6rem}
+  .hours-side .btn-primary{box-shadow:0 12px 30px -16px rgba(184,115,74,.9)}
+
+  /* ---------- REVIEWS ---------- */
+  .reviews{background:var(--white)}
+  .rev-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:2rem;margin-bottom:3rem}
+  .rev-score{display:flex;align-items:center;gap:1.2rem}
+  .rev-score b{font-family:'Cormorant Garamond',serif;font-size:3.6rem;color:var(--green);line-height:1;font-weight:600}
+  .rev-score .stars{color:var(--clay);font-size:1.05rem;letter-spacing:.12em}
+  .rev-score small{display:block;font-size:.76rem;color:var(--muted);letter-spacing:.06em;margin-top:.25rem}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .rev-card{background:var(--sand);padding:2rem 1.8rem;border-radius:3px;position:relative;display:flex;flex-direction:column}
+  .rev-card::before{
+    content:'\201C';font-family:'Cormorant Garamond',serif;font-size:4.5rem;color:var(--clay);
+    opacity:.22;position:absolute;top:.4rem;right:1.2rem;line-height:1;
+  }
+  .rev-card .stars{color:var(--clay);font-size:.82rem;letter-spacing:.1em;margin-bottom:.9rem}
+  .rev-card p{font-size:.95rem;color:var(--ink);font-weight:300;line-height:1.7;flex:1;margin-bottom:1.2rem}
+  .rev-card footer{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-top:1px solid var(--line);padding-top:.9rem}
+  .rev-card footer b{color:var(--green);font-weight:500}
+  .rev-sources{display:flex;flex-wrap:wrap;gap:2.4rem;margin-top:2.6rem;padding-top:2rem;border-top:1px solid var(--line);justify-content:center}
+  .rev-src{text-align:center}
+  .rev-src b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:var(--green);font-weight:600}
+  .rev-src small{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .rev-disclaimer{text-align:center;font-size:.78rem;color:#8b948e;margin-top:1.6rem;font-weight:300;max-width:640px;margin-left:auto;margin-right:auto}
+
+  /* ---------- CTA ---------- */
+  .cta{position:relative;background:var(--green-deep);color:#fff;text-align:center;overflow:hidden;padding:7rem 0}
+  .cta-bg{position:absolute;inset:0;opacity:.22}
+  .cta-bg img{width:100%;height:100%;object-fit:cover}
+  .cta-inner{position:relative;z-index:2}
+  .cta h2{font-size:clamp(2.2rem,4.6vw,3.6rem);color:#fff;margin-bottom:1.1rem}
+  .cta p{color:#c3d3cb;font-weight:300;max-width:520px;margin:0 auto 2.4rem;font-size:1.02rem}
+  .cta-phone{
+    display:inline-block;font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4.4vw,3.1rem);
+    color:#e0c3a2;font-weight:600;letter-spacing:.01em;margin-bottom:2rem;transition:color .2s;
+  }
+  .cta-phone:hover{color:#fff}
+  .cta-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+  /* ---------- FOOTER ---------- */
+  footer.site{background:#12261f;color:#8fa79c;padding:3.4rem 0 2rem;font-size:.84rem;font-weight:300}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2.5rem;margin-bottom:2.4rem}
+  .foot-grid h5{font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#d9b48f;margin-bottom:1rem;font-weight:500}
+  .foot-grid p,.foot-grid a{display:block;color:#8fa79c;line-height:1.9;transition:color .2s}
+  .foot-grid a:hover{color:#fff}
+  .foot-brand strong{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#fff;display:block;margin-bottom:.5rem;font-weight:600}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.76rem;color:#6d857a}
+
+  /* ---------- MOBILE CALL BAR ---------- */
+  .callbar{
+    display:none;position:fixed;bottom:0;left:0;right:0;z-index:120;
+    background:var(--clay);color:#fff;padding:.95rem 1rem;text-align:center;
+    font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;font-weight:500;
+    box-shadow:0 -8px 24px -12px rgba(0,0,0,.5);
+  }
+  .callbar svg{width:16px;height:16px;vertical-align:-2px;margin-right:.5rem}
+
+  /* ---------- REVEAL ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),transform .8s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:980px){
+    .ov-grid,.loc-grid,.hours-grid{grid-template-columns:1fr;gap:2.6rem}
+    .ov-media img{height:400px}
+    .res-grid,.rev-grid{grid-template-columns:1fr 1fr}
+    .am-grid{grid-template-columns:1fr 1fr}
+    .statbar-grid{grid-template-columns:1fr 1fr}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid rgba(255,255,255,.12)}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:760px){
+    .nav-links{display:none}
+    .burger{display:block}
+    .nav-links.open{
+      display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+      background:rgba(23,53,43,.99);padding:1.6rem 6vw 2rem;gap:1.2rem;align-items:flex-start;
+      box-shadow:0 20px 40px -20px rgba(0,0,0,.7);
+    }
+    .nav-links.open a{font-size:.9rem}
+    .nav-links.open .nav-call{width:100%;text-align:center}
+    section{padding:4.5rem 0}
+    .hero-inner{padding:7.5rem 0 5rem}
+    .hero-scroll{display:none}
+    .res-grid,.rev-grid,.pay-grid{grid-template-columns:1fr}
+    .ov-facts{grid-template-columns:1fr 1fr}
+    .map-box iframe{height:340px}
+    .callbar{display:block}
+    body{padding-bottom:56px}
+    .cta{padding:5rem 0}
+    .foot-grid{grid-template-columns:1fr;gap:1.8rem}
+    .rev-top{flex-direction:column;align-items:flex-start}
+  }
+  @media(max-width:420px){
+    .am-grid{grid-template-columns:1fr}
+    .statbar-grid{grid-template-columns:1fr}
+    .stat{border-right:0;border-bottom:1px solid rgba(255,255,255,.12)}
+    .stat:last-child{border-bottom:0}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">
+      <strong>Mamsha Gardens</strong>
+      <span>by Aldar · Saadiyat Island</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#overview">Overview</a>
+      <a href="#residences">Residences</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#location">Location</a>
+      <a href="#reviews">Reviews</a>
+      <a href="tel:+97128106400" class="nav-call">Call now</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg">
+    <img src="https://mamshagardens.com/storage/sliders/September2026/ZQ6oXJTEqF3oJnW9Y7GW.jpg" alt="Mamsha Gardens beachfront residences by Aldar Properties on Saadiyat Island, Abu Dhabi" fetchpriority="high">
+  </div>
+  <div class="wrap hero-inner">
+    <div class="hero-content">
+      <p class="eyebrow light">Aldar Properties · Saadiyat Island</p>
+      <h1>A rhythm of <em>harmony</em> by the sea</h1>
+      <p class="hero-tag">Freehold 1–3 bedroom apartments and townhouses wrapped in gardens, minutes from Mamsha Beach and the Louvre Abu Dhabi.</p>
+      <div class="hero-meta">
+        <span class="pill">From AED 3,100,000</span>
+        <span class="pill">Handover Q2 2028</span>
+        <span class="pill">10 / 55 / 35 plan</span>
+      </div>
+      <div class="hero-actions">
+        <a href="tel:+97128106400" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call now
+        </a>
+        <a href="#residences" class="btn btn-ghost">View residences</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</header>
+
+<!-- STAT BAR -->
+<div class="statbar">
+  <div class="wrap statbar-grid">
+    <div class="stat"><b>493</b><small>Homes</small></div>
+    <div class="stat"><b>1–3</b><small>Bedrooms</small></div>
+    <div class="stat"><b>1,066–4,166</b><small>Sq. ft.</small></div>
+    <div class="stat"><b>Q2 2028</b><small>Handover</small></div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview" id="overview">
+  <div class="wrap ov-grid">
+    <div class="ov-text reveal">
+      <p class="eyebrow">The development</p>
+      <h2 style="font-size:clamp(2.1rem,4vw,3.1rem);color:var(--green-deep);margin-bottom:1.3rem">A garden community on Abu Dhabi's cultural island</h2>
+      <p>Mamsha Gardens is a freehold residential development by <strong>Aldar Properties PJSC</strong>, set on Saadiyat Island — Abu Dhabi's largest district and home to the Louvre Abu Dhabi and the forthcoming Guggenheim.</p>
+      <p>Publicly launched in November 2024, the community brings together <strong>480 apartments and 13 townhouses</strong> across a 2.5 million sq. ft. landscaped plot. It marks the debut of Aldar's upscale signature residential line: bold patterned facades, warm wood accents and a soulful blue palette, with double-glazed windows and private balconies opening onto greenery.</p>
+      <p>Every bedroom is en-suite, every home comes with a dedicated parking slot, and ownership is <strong>freehold for all nationalities</strong>.</p>
+      <div class="ov-facts">
+        <div class="ov-fact"><b>Aldar</b><small>Developer</small></div>
+        <div class="ov-fact"><b>Freehold</b><small>100% ownership</small></div>
+        <div class="ov-fact"><b>2.5M</b><small>Sq. ft. plot</small></div>
+        <div class="ov-fact"><b>5 min</b><small>To the Louvre</small></div>
+      </div>
+    </div>
+    <div class="ov-media reveal">
+      <img src="https://mamshagardens.com/storage/sliders/September2026/DDSLOMkePdObo7CUkGK9.jpg" alt="Mamsha Gardens residential facade with warm wood accents and blue-toned panels, Saadiyat Island" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- RESIDENCES -->
+<section class="residences" id="residences">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Residences &amp; floor plans</p>
+      <h2>Six layouts, one calm philosophy</h2>
+      <p>From a well-planned one-bedroom to a duplex three-bedroom townhouse — each with en-suite bedrooms, a private balcony or terrace, and built-in wardrobes.</p>
+    </div>
+    <div class="res-grid">
+      <article class="res-card reveal">
+        <h3>1 Bedroom Apartment</h3>
+        <p class="area">From 1,066 sq. ft.</p>
+        <p>An efficient layout with en-suite bathroom, modern kitchen and a private balcony averaging 172 sq. ft.</p>
+        <div class="res-specs">
+          <span><b>1</b><small>Bed</small></span>
+          <span><b>2</b><small>Bath</small></span>
+          <span><b>141</b><small>Units</small></span>
+        </div>
+      </article>
+      <article class="res-card reveal">
+        <h3>2 Bedroom + Store</h3>
+        <p class="area">From 2,099 sq. ft.</p>
+        <p>A generous two-bedroom with an additional store room, en-suite bathrooms and a balcony averaging 323 sq. ft.</p>
+        <div class="res-specs">
+          <span><b>2</b><small>Bed</small></span>
+          <span><b>3</b><small>Bath</small></span>
+          <span><b>59</b><small>Units</small></span>
+        </div>
+      </article>
+      <article class="res-card reveal">
+        <h3>2 Bedroom + Maid's</h3>
+        <p class="area">From 2,325 sq. ft.</p>
+        <p>A spacious two-bedroom adding a maid's room and store, with a balcony averaging 484 sq. ft.</p>
+        <div class="res-specs">
+          <span><b>2</b><small>Bed</small></span>
+          <span><b>3</b><small>Bath</small></span>
+          <span><b>117</b><small>Units</small></span>
+        </div>
+      </article>
+      <article class="res-card reveal">
+        <h3>3 Bedroom + Study</h3>
+        <p class="area">From 2,820 sq. ft.</p>
+        <p>A generously sized three-bedroom with maid's room, study and en-suite bathrooms throughout, plus a 549 sq. ft. balcony.</p>
+        <div class="res-specs">
+          <span><b>3</b><small>Bed</small></span>
+          <span><b>4</b><small>Bath</small></span>
+          <span><b>163</b><small>Units</small></span>
+        </div>
+      </article>
+      <article class="res-card reveal">
+        <h3>2 Bed Townhouse</h3>
+        <p class="area">From 3,057 sq. ft.</p>
+        <p>A duplex two-bedroom townhouse with maid's room and a generous private terrace averaging 1,163 sq. ft.</p>
+        <div class="res-specs">
+          <span><b>2</b><small>Bed</small></span>
+          <span><b>3</b><small>Bath</small></span>
+          <span><b>11</b><small>Units</small></span>
+        </div>
+      </article>
+      <article class="res-card reveal">
+        <h3>3 Bed Townhouse</h3>
+        <p class="area">From 4,166 sq. ft.</p>
+        <p>The largest home in the collection — a duplex three-bedroom townhouse with en-suite bathrooms and a private terrace.</p>
+        <div class="res-specs">
+          <span><b>3</b><small>Bed</small></span>
+          <span><b>4</b><small>Bath</small></span>
+          <span><b>2</b><small>Units</small></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="amenities" id="amenities">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow light">Amenities &amp; services</p>
+      <h2 style="color:#fff">Resort living, every day</h2>
+      <p>Wellness, leisure and community spaces woven through the podium, the rooftops and the gardens.</p>
+    </div>
+    <div class="am-grid reveal">
+      <div class="am-item">
+        <svg viewBox="0 0 24 24"><path d="M2 12h20M2 12c0 3 2 5 5 5s5-2 5-5M12 12c0 3 2 5 5 5s5-2 5-5"/><path d="M6 12V6a2 2 0 0 1 4 0"/></svg>
+        <h4>Infinity Pools</h4>
+        <p>Adult and kids' infinity-edge pools</p>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24"><path d="M6.5 6.5h11v11h-11z"/><path d="M3 9v6M21 9v6M9 3h6M9 21h6"/></svg>
+        <h4>Fitness &amp; Gym</h4>
+        <p>Fully equipped gymnasium</p>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 6v12M17 6v12"/></svg>
+        <h4>Private Cinema</h4>
+        <p>Residents' screening room</p>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg>
+        <h4>Coworking</h4>
+        <p>Outdoor workspace &amp; classrooms</p>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h4>Meditation</h4>
+        <p>Dedicated quiet spaces</p>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg>
+        <h4>Kids' Club</h4>
+        <p>Play areas &amp; climbing wall</p>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24"><path d="M4 20V8l8-4 8 4v12"/><path d="M4 14h16M9 20v-6M15 20v-6"/></svg>
+        <h4>Roof Gardens</h4>
+        <p>Seating &amp; lawn, buildings 5 &amp; 7</p>
+      </div>
+      <div class="am-item">
+        <svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        <h4>24/7 Security</h4>
+        <p>Gated access &amp; CCTV</p>
+      </div>
+    </div>
+    <p class="reveal" style="text-align:center;color:#a8bdb3;font-size:.9rem;font-weight:300;margin-top:2.4rem;max-width:720px;margin-left:auto;margin-right:auto">
+      Plus concierge services, BBQ stations, on-site retail, a multi-purpose community room, and optional housekeeping, laundry, spa, salon and valet.
+    </p>
+  </div>
+</section>
+
+<!-- PAYMENT -->
+<section class="payment">
+  <div class="wrap">
+    <div class="sec-head center reveal">
+      <p class="eyebrow">Payment plan</p>
+      <h2>A 10 / 55 / 35 structure</h2>
+      <p>Starting from AED 3,100,000, with completion expected in Q2 2028.</p>
+    </div>
+    <div class="pay-grid">
+      <div class="pay-card reveal"><b>10%</b><h4>Down payment</h4><p>On booking</p></div>
+      <div class="pay-card reveal"><b>55%</b><h4>During construction</h4><p>Staged milestones</p></div>
+      <div class="pay-card reveal"><b>35%</b><h4>On handover</h4><p>Q2 2028</p></div>
+    </div>
+    <p class="pay-note reveal">Service charge <strong>AED 36 per sq. ft.</strong> · Freehold for all nationalities · Card, cheque, cash and major cryptocurrencies accepted</p>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location" id="location">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">Location</p>
+      <h2>Saadiyat Island, Abu Dhabi</h2>
+      <p>Minutes from the beach, the museums and the island's schools — with the city's malls and hospitals around ten minutes away.</p>
+    </div>
+    <div class="loc-grid">
+      <div class="reveal">
+        <ul class="loc-list">
+          <li><span>Louvre Abu Dhabi</span><span>5 min</span></li>
+          <li><span>Mamsha Beach</span><span>5 min</span></li>
+          <li><span>Manarat Al Saadiyat</span><span>5 min</span></li>
+          <li><span>Cranleigh Abu Dhabi</span><span>5 min</span></li>
+          <li><span>Kai Beach Saadiyat</span><span>7 min</span></li>
+          <li><span>Ferrari World</span><span>15 min</span></li>
+          <li><span>Yas Marina Circuit</span><span>20 min</span></li>
+          <li><span>Zayed International Airport</span><span>30 min</span></li>
+        </ul>
+      </div>
+      <div class="map-box reveal">
+        <iframe
+          src="https://www.google.com/maps?q=Mamsha%20Gardens%2C%20Saadiyat%20Island%2C%20Abu%20Dhabi&z=13&output=embed"
+          title="Map showing Mamsha Gardens on Saadiyat Island, Abu Dhabi"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-addr">
+          <p><strong>Mamsha Gardens</strong>Saadiyat Island, Abu Dhabi, United Arab Emirates</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Mamsha+Gardens+Saadiyat+Island+Abu+Dhabi" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOURS -->
+<section class="hours" id="hours">
+  <div class="wrap hours-grid">
+    <div class="hours-side reveal">
+      <p class="eyebrow">Visit the sales gallery</p>
+      <h2>Speak to the Aldar team</h2>
+      <p>Sales enquiries are handled at Aldar Square on Yas Island. Call ahead to book a private tour or a video consultation.</p>
+      <a href="tel:+97128106400" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call now
+      </a>
+    </div>
+    <div class="hours-card reveal">
+      <h3>Sales gallery hours</h3>
+      <p>Aldar Square, East Al Khuyoul St, Yas Island, Abu Dhabi</p>
+      <div class="hrow"><span>Monday</span><span>9:00 AM – 7:00 PM</span></div>
+      <div class="hrow"><span>Tuesday</span><span>9:00 AM – 7:00 PM</span></div>
+      <div class="hrow"><span>Wednesday</span><span>9:00 AM – 7:00 PM</span></div>
+      <div class="hrow"><span>Thursday</span><span>9:00 AM – 7:00 PM</span></div>
+      <div class="hrow"><span>Friday</span><span>9:00 AM – 7:00 PM</span></div>
+      <div class="hrow"><span>Saturday</span><span>9:00 AM – 5:00 PM</span></div>
+      <div class="hrow closed"><span>Sunday</span><span>Closed</span></div>
+      <p style="font-size:.78rem;color:#8b948e;margin-top:1.2rem;margin-bottom:0;font-weight:300">Hours may change on public holidays — please call ahead.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="rev-top reveal">
+      <div class="sec-head" style="margin-bottom:0">
+        <p class="eyebrow">Reviews</p>
+        <h2>What residents say</h2>
+        <p>Mamsha Gardens hands over in 2028 — so here is how residents rate the established Mamsha Saadiyat community next door.</p>
+      </div>
+      <div class="rev-score">
+        <b>4.7</b>
+        <div>
+          <div class="stars">★★★★★</div>
+          <small>Property Finder · Mamsha Al Saadiyat</small>
+        </div>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <article class="rev-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>“So beautiful and friendly community.”</p>
+        <footer>Verified resident · <b>Property Finder</b></footer>
+      </article>
+      <article class="rev-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Very excellent, good ambiance, very lovely house, clean and beautiful, has a swimming pool, quiet place.”</p>
+        <footer>Verified resident · <b>Property Finder</b></footer>
+      </article>
+      <article class="rev-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>“Maintenance, staff and security, gym and pool — all rated five out of five by residents of the community.”</p>
+        <footer>Building score breakdown · <b>Property Finder</b></footer>
+      </article>
+    </div>
+    <div class="rev-sources reveal">
+      <div class="rev-src"><b>4.7<span style="font-size:.9rem">/5</span></b><small>Property Finder</small></div>
+      <div class="rev-src"><b>4.9<span style="font-size:.9rem">/5</span></b><small>Building score</small></div>
+      <div class="rev-src"><b>66%</b><small>Working professionals</small></div>
+    </div>
+    <p class="rev-disclaimer">Reviews and scores shown are for the neighbouring Mamsha Al Saadiyat community on Saadiyat Island, sourced from Property Finder area insights. Mamsha Gardens is a new development completing in Q2 2028 and has no resident reviews yet.</p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="cta-bg"><img src="https://mamshagardens.com/storage/sliders/September2026/jnBMf8KS8llKX4noBLCL.jpg" alt="" loading="lazy" aria-hidden="true"></div>
+  <div class="wrap cta-inner reveal">
+    <p class="eyebrow light">Register your interest</p>
+    <h2>Find your home at Mamsha Gardens</h2>
+    <p>Speak with the Aldar sales team about availability, floor plans and the payment plan.</p>
+    <a href="tel:+97128106400" class="cta-phone">+971 2 810 6400</a>
+    <div class="cta-actions">
+      <a href="tel:+97128106400" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        Call now
+      </a>
+      <a href="tel:80025327" class="btn btn-ghost">800 25327 (UAE toll-free)</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Mamsha Gardens</strong>
+        <p>A freehold residential community by Aldar Properties PJSC on Saadiyat Island, Abu Dhabi.</p>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <a href="tel:+97128106400">+971 2 810 6400</a>
+        <a href="tel:80025327">800 25327 (UAE)</a>
+        <a href="https://www.aldar.com" target="_blank" rel="noopener">aldar.com</a>
+      </div>
+      <div>
+        <h5>Sales gallery</h5>
+        <p>Aldar Square<br>East Al Khuyoul St<br>Yas Island, Abu Dhabi</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Mamsha Gardens. Project details sourced from mamshagardens.com and Aldar Properties.</span>
+      <span>Prices and availability subject to change.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="tel:+97128106400" class="callbar">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  Call now · +971 2 810 6400
+</a>
+
+<script>
+(function(){
+  'use strict';
+
+  // Sticky nav
+  var nav = document.getElementById('nav');
+  function onScroll(){
+    if(window.scrollY > 40){ nav.classList.add('scrolled'); }
+    else { nav.classList.remove('scrolled'); }
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Mobile menu
+  var burger = document.getElementById('burger');
+  var links = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ links.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  });
+
+  // Scroll reveal
+  var items = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
